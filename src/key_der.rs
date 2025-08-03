@@ -1,5 +1,4 @@
-use argon2::{Argon2, Params};
-use argon2::password_hash::{PasswordHasher, Salt};
+use argon2::Argon2;
 use rand::rngs::OsRng;
 use rand::RngCore;
 use aes_gcm::Nonce;

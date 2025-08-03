@@ -3,11 +3,8 @@ use std::fs;
 use std::error::Error;
 use aes_gcm::{Aes256Gcm, Key, Nonce};
 use aes_gcm::aead::{Aead, KeyInit};
-use argon2::{Argon2, Params};
-use argon2::password_hash::{PasswordHasher, Salt};
 use crate::args::Args;
 use crate::key_der;
-use thiserror::Error;
 use aes_gcm;
 
 pub fn decrypt_file(args: &Args) -> Result<(), Box<dyn Error>> {

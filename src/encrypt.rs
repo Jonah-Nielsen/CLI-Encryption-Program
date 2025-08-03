@@ -1,9 +1,6 @@
 use std::fs;
-use std::error::Error;
-use aes_gcm::{Aes256Gcm, Key, Nonce};
+use aes_gcm::{Aes256Gcm, Key};
 use aes_gcm::aead::{Aead, KeyInit};
-use argon2::{Argon2, Params};
-use argon2::password_hash::{PasswordHasher, Salt};
 use crate::args::Args;
 use crate::key_der;
 use thiserror::Error;
