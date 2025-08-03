@@ -1,0 +1,12 @@
+[package]
+name = "symmectric_encryption"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+clap = {version = "4", features = ["derive"]}
+rand = "0.8"
+aes-gcm = "0.10"
+argon2 = "0.5"
+password-hash = "0.5"
+thiserror = "1.0"
