@@ -1,5 +1,5 @@
 [package]
-name = "symmectric_encryption"
+name = "symmetric_encryption"
 version = "0.1.0"
 edition = "2024"
 

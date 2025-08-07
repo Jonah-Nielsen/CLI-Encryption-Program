@@ -8,7 +8,7 @@ use std::error::Error;
 
 fn main() -> Result<(), Box<dyn Error>> {
     // Handle args and call the parser function
-    let args = args::parse_args();
+    let args: args::Args = args::parse_args();
 
     if args.encrypt 
     {

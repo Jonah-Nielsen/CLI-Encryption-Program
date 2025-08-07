@@ -4,10 +4,10 @@ use clap::Parser;
 pub struct Args 
 {
   #[arg(short)]
-  pub encrypt: bool,     // -e means encrypt
+  pub encrypt: bool,     // -- -e means encrypt
   
   #[arg(short)]  
-  pub decrypt: bool,     // -d means decrypt
+  pub decrypt: bool,     // -- -d means decrypt
   
   #[arg(short)]  
   pub input: String,     // -i pathToYourFile for your input file

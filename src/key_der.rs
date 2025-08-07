@@ -17,7 +17,6 @@ pub fn generate_salt() -> [u8; 16]
 {
   let mut salt_bytes = [0u8; 16];
   OsRng.fill_bytes(&mut salt_bytes);
-  //Salt::from_b64(&salt_bytes)
   salt_bytes
 }
 
@@ -26,5 +25,4 @@ pub fn generate_nonce() -> Nonce<U12>
   let mut nonce_bytes = [0u8; 12];
   OsRng.fill_bytes(&mut nonce_bytes);
   GenericArray::clone_from_slice(&nonce_bytes)
-  //Nonce::from_slice(nonce_bytes)
 }

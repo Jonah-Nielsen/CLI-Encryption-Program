@@ -1,21 +1,20 @@
-
 use std::fs;
 use std::error::Error;
 use aes_gcm::{Aes256Gcm, Key, Nonce};
 use aes_gcm::aead::{Aead, KeyInit};
 use crate::args::Args;
 use crate::key_der;
-use aes_gcm;
+
 
 pub fn decrypt_file(args: &Args) -> Result<(), Box<dyn Error>> {
-  // read file, split salt/nonce/ciphertext, derive key, decrypt, write
+  // read file
   let data = fs::read(&args.input)?;
-
+    
     if data.len() < 28 {
         return Err("File too short".into());
     }
 
-    // Split parts
+    // Split input
     let salt: [u8; 16] = data[0..16].try_into()?;
     let nonce = Nonce::from_slice(&data[16..28]);
     let ciphertext = &data[28..];
@@ -26,9 +25,8 @@ pub fn decrypt_file(args: &Args) -> Result<(), Box<dyn Error>> {
     let cipher = Aes256Gcm::new(key);
 
     // Decrypt
-    let plaintext = cipher.decrypt(nonce, ciphertext)
-        .map_err(|e| format!("Decryption failed: {e}"))?;
-
+    let plaintext = cipher.decrypt(nonce, ciphertext).map_err(|e| format!("Decryption failed: {e}"))?;
+    // Write the output
     fs::write(&args.output, plaintext)?;
 
     Ok(())
